@@ -6,117 +6,482 @@
 <title>PRIME VATAR</title>
 
 <style>
+:root {
+  --red: #c51f35;
+  --purple: #6426a5;
+  --gold: #d4af37;
+  --white: #ffffff;
+  --dark: #190d25;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #080d1b;
+  background: linear-gradient(135deg,#3a102f,#24103f,#701b39);
   color: white;
-  text-align: center;
 }
 
 header {
-  padding: 25px;
-  background: #151d35;
-  color: gold;
-  font-size: 28px;
+  text-align: center;
+  padding: 22px 12px;
+  background: linear-gradient(100deg,var(--red),var(--purple));
+  border-bottom: 3px solid var(--gold);
+}
+
+.logo { width: 100px; height: 85px; display: block; margin: auto; }
+
+.brand {
+  color: var(--gold);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.powered {
+  font-size: 11px;
+  letter-spacing: 2px;
   font-weight: bold;
 }
 
-.hero {
-  padding: 65px 15px;
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 22px 14px 45px;
 }
 
-h1 {
-  font-size: 38px;
-  color: gold;
+.hero { text-align: center; padding: 35px 10px; }
+
+.hero h1 {
+  color: var(--gold);
+  font-size: clamp(28px,7vw,44px);
 }
 
-p {
-  color: #d0d5e5;
-  line-height: 1.6;
+p { line-height: 1.6; color: #f0eaf5; }
+
+.panel {
+  background: rgba(30,14,48,.94);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 18px auto;
+  max-width: 520px;
+}
+
+h2,h3 { color: var(--gold); }
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0 13px;
+  border: 1px solid #9d75bc;
+  border-radius: 9px;
+  background: white;
+  color: #21142d;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 button {
-  padding: 14px 25px;
-  margin: 8px;
   border: 0;
-  border-radius: 8px;
-  background: gold;
-  color: #111;
+  border-radius: 9px;
+  padding: 13px 19px;
+  margin: 5px;
+  background: linear-gradient(100deg,var(--gold),#f5d979);
+  color: #28132f;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary { background: var(--red); color: white; }
+button.purple { background: var(--purple); color: white; border: 1px solid var(--gold); }
+button:disabled { opacity: .6; }
+
+.actions { text-align: center; }
+.hidden { display: none !important; }
+
+.message {
+  color: #ffe28a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 14px;
+  margin-top: 20px;
 }
 
 .card {
-  background: #182440;
-  padding: 25px;
-  border-radius: 12px;
-  width: 220px;
+  background: linear-gradient(145deg,#6426a5,#35194f);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
 }
 
+.profile {
+  background: white;
+  color: #28132f;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile p { color: #28132f; }
+
 footer {
-  padding: 25px;
-  color: #aaa;
+  text-align: center;
+  padding: 25px 12px;
+  background: #1b1028;
+  border-top: 2px solid var(--gold);
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<header>👑 PRIME VATAR</header>
+<header>
+  <svg class="logo" viewBox="0 0 220 160" role="img" aria-label="PV crown logo">
+    <path d="M25 55 L12 15 L65 43 L110 8 L155 43 L208 15 L195 55 L184 112 Q110 132 36 112 Z"
+      fill="none" stroke="#D4AF37" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M39 119 H181" stroke="#D4AF37" stroke-width="5"/>
+    <text x="110" y="99" text-anchor="middle" font-size="65"
+      font-family="Arial" font-weight="900" fill="#FFFFFF">PV</text>
+  </svg>
+  <div class="brand">PRIME VATAR</div>
+  <div class="powered">POWERED BY SMITH PRIME GROUP</div>
+</header>
 
-<section class="hero">
-<h1>WELCOME TO PRIME VATAR</h1>
-<p>
-Build your virtual world. Explore properties.
-Create your identity. Play and grow!
-</p>
+<main>
 
-<button onclick="alert('Registration coming soon!')">
-Get Started
-</button>
+<section id="home">
+  <div class="hero">
+    <h1>WELCOME TO PRIME VATAR</h1>
+    <p>Build your virtual world. Explore properties. Meet decorators. Create your identity.</p>
+    <button onclick="showSection('register')">CREATE ACCOUNT</button>
+    <button class="secondary" onclick="showSection('login')">LOGIN</button>
+  </div>
 
-<button onclick="alert('Explore PRIME VATAR!')">
-Explore
-</button>
+  <h2 style="text-align:center">EXPLORE OUR WORLD</h2>
+  <div class="cards">
+    <div class="card"><h2>🏠 Houses</h2><p>Explore virtual homes and properties.</p></div>
+    <div class="card"><h2>🎨 Decorators</h2><p>Discover decoration services.</p></div>
+    <div class="card"><h2>💳 PRIME Sender</h2><p>Payment features for players.</p></div>
+    <div class="card"><h2>🛍️ Buy & Sell</h2><p>Explore the marketplace.</p></div>
+  </div>
 </section>
 
-<h2>EXPLORE OUR WORLD</h2>
+<section id="register" class="panel hidden">
+  <h2>Create Your Account</h2>
+  <p>Both usernames are required.</p>
 
-<div class="cards">
+  <form id="registerForm">
+    <label>Full name</label>
+    <input id="fullName" required maxlength="70" autocomplete="name" placeholder="Enter your full name">
 
-<div class="card">
-<h2>🏠 Houses</h2>
-<p>Discover virtual homes.</p>
-</div>
+    <label>Email address</label>
+    <input id="registerEmail" type="email" required autocomplete="email" placeholder="Enter your email">
 
-<div class="card">
-<h2>🏢 Properties</h2>
-<p>Explore virtual properties.</p>
-</div>
+    <label>Lagos Life username</label>
+    <input id="lagosUsername" required maxlength="30" placeholder="Your Lagos Life username">
 
-<div class="card">
-<h2>🎮 Gaming</h2>
-<p>Enjoy exciting games.</p>
-</div>
+    <label>PRIME VATAR website username</label>
+    <input id="websiteUsername" required maxlength="30" placeholder="Choose your website username">
 
-<div class="card">
-<h2>👤 Profiles</h2>
-<p>Create your virtual identity.</p>
-</div>
+    <label>Password (at least 6 characters)</label>
+    <input id="registerPassword" type="password" minlength="6" required autocomplete="new-password" placeholder="Create a password">
 
-</div>
+    <div class="actions">
+      <button id="registerButton" type="submit">REGISTER</button>
+      <button type="button" class="purple" onclick="showSection('home')">BACK</button>
+    </div>
+  </form>
+
+  <p id="registerMessage" class="message"></p>
+  <p>Already registered? <a href="#" onclick="showSection('login');return false;" style="color:#f5d979">Login here</a>.</p>
+</section>
+
+<section id="login" class="panel hidden">
+  <h2>Player Login</h2>
+
+  <form id="loginForm">
+    <label>Email address</label>
+    <input id="loginEmail" type="email" required autocomplete="email" placeholder="Your email">
+
+    <label>Password</label>
+    <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password">
+
+    <div class="actions">
+      <button id="loginButton" type="submit">LOGIN</button>
+      <button type="button" class="purple" onclick="showSection('home')">BACK</button>
+    </div>
+  </form>
+
+  <p id="loginMessage" class="message"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="hero">
+    <h1>PLAYER DASHBOARD</h1>
+    <p>Welcome to your PRIME VATAR account.</p>
+  </div>
+
+  <div class="panel">
+    <h2>My Profile</h2>
+    <div class="profile">
+      <p><strong>Name:</strong> <span id="profileName"></span></p>
+      <p><strong>Lagos Life username:</strong> <span id="profileLagos"></span></p>
+      <p><strong>PRIME VATAR username:</strong> <span id="profileWebsite"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>🏠 Houses</h3><p>Virtual house features.</p><button onclick="comingSoon('Houses')">OPEN</button></div>
+    <div class="card"><h3>🎨 Decorators</h3><p>Decorator services and applications.</p><button onclick="comingSoon('Decorators')">OPEN</button></div>
+    <div class="card"><h3>💳 PRIME Sender</h3><p>Payment features are not active yet.</p><button onclick="comingSoon('PRIME Sender')">OPEN</button></div>
+    <div class="card"><h3>🛍️ Buy & Sell</h3><p>Marketplace features.</p><button onclick="comingSoon('Buy & Sell')">OPEN</button></div>
+    <div class="card"><h3>👤 My Profile</h3><p>View your player identity.</p><button onclick="document.getElementById('profileName').scrollIntoView({behavior:'smooth'})">VIEW</button></div>
+    <div class="card"><h3>🌍 Community</h3><p>Community features.</p><button onclick="comingSoon('Community')">OPEN</button></div>
+  </div>
+
+  <div class="actions" style="margin:25px">
+    <button class="secondary" id="logoutButton">LOG OUT</button>
+  </div>
+</section>
+
+</main>
 
 <footer>
-© 2026 PRIME VATAR | By SMITH PRIME
+  © 2026 PRIME VATAR<br>
+  POWERED BY SMITH PRIME GROUP
 </footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  deleteUser
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCEXFjoX1YWtE-IgqctiEFVN6bPAwFORok",
+  authDomain: "prime-vatar.firebaseapp.com",
+  projectId: "prime-vatar",
+  storageBucket: "prime-vatar.firebasestorage.app",
+  messagingSenderId: "778750993726",
+  appId: "1:778750993726:web:7ad8bd1c508261b4f9b86f",
+  measurementId: "G-ESLTF70X22"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.showSection = function(section) {
+  ["home","register","login","dashboard"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== section);
+  });
+};
+
+window.comingSoon = function(feature) {
+  alert(feature + " is planned for a future PRIME VATAR update.");
+};
+
+function cleanUsername(value) {
+  return value.trim().toLowerCase();
+}
+
+function validUsername(value) {
+  return /^[a-zA-Z0-9_.-]{3,30}$/.test(value);
+}
+
+function setMessage(id,message) {
+  document.getElementById(id).textContent = message;
+}
+
+function setBusy(id,busy,label) {
+  const button = document.getElementById(id);
+  button.disabled = busy;
+  button.textContent = busy ? "PLEASE WAIT..." : label;
+}
+
+async function loadProfile(user) {
+  const profileRef = doc(db,"users",user.uid);
+  const profileSnap = await getDoc(profileRef);
+
+  if (!profileSnap.exists()) {
+    setMessage("loginMessage","Your profile is not ready yet. Please try again.");
+    return;
+  }
+
+  const data = profileSnap.data();
+
+  document.getElementById("profileName").textContent = data.fullName || "";
+  document.getElementById("profileLagos").textContent = data.lagosLifeUsername || "";
+  document.getElementById("profileWebsite").textContent = data.websiteUsername || "";
+  document.getElementById("profileEmail").textContent = data.email || user.email || "";
+
+  showSection("dashboard");
+}
+
+document.getElementById("registerForm").addEventListener("submit",async(event) => {
+  event.preventDefault();
+  setMessage("registerMessage","");
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const lagosDisplay = document.getElementById("lagosUsername").value.trim();
+  const websiteDisplay = document.getElementById("websiteUsername").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  const lagosKey = cleanUsername(lagosDisplay);
+  const websiteKey = cleanUsername(websiteDisplay);
+
+  if (!validUsername(lagosKey) || !validUsername(websiteKey)) {
+    setMessage("registerMessage","Usernames must be 3–30 characters and use letters, numbers, dots, underscores or hyphens.");
+    return;
+  }
+
+  if (lagosKey === websiteKey) {
+    setMessage("registerMessage","Please choose separate usernames for Lagos Life and PRIME VATAR.");
+    return;
+  }
+
+  setBusy("registerButton",true,"REGISTER");
+
+  let newUser = null;
+
+  try {
+    const credential = await createUserWithEmailAndPassword(auth,email,password);
+    newUser = credential.user;
+
+    const userRef = doc(db,"users",newUser.uid);
+    const lagosRef = doc(db,"lagosLifeUsernames",lagosKey);
+    const websiteRef = doc(db,"websiteUsernames",websiteKey);
+
+    await runTransaction(db,async(transaction) => {
+      const lagosSnap = await transaction.get(lagosRef);
+      const websiteSnap = await transaction.get(websiteRef);
+
+      if (lagosSnap.exists()) {
+        throw new Error("That Lagos Life username is already registered.");
+      }
+
+      if (websiteSnap.exists()) {
+        throw new Error("That PRIME VATAR username is already taken.");
+      }
+
+      transaction.set(lagosRef,{
+        uid:newUser.uid,
+        username:lagosDisplay
+      });
+
+      transaction.set(websiteRef,{
+        uid:newUser.uid,
+        username:websiteDisplay
+      });
+
+      transaction.set(userRef,{
+        fullName,
+        email,
+        lagosLifeUsername:lagosDisplay,
+        websiteUsername:websiteDisplay,
+        createdAt:serverTimestamp(),
+        accountStatus:"active"
+      });
+    });
+
+    setMessage("registerMessage","Registration successful! Welcome to PRIME VATAR.");
+    await loadProfile(newUser);
+
+  } catch(error) {
+    if (newUser) {
+      try { await deleteUser(newUser); } catch(e) {}
+      try { await signOut(auth); } catch(e) {}
+    }
+
+    let message = error.message || "Registration failed. Please try again.";
+
+    if (error.code === "auth/email-already-in-use") {
+      message = "This email is already registered. Please log in.";
+    }
+
+    if (error.code === "auth/weak-password") {
+      message = "Please choose a stronger password.";
+    }
+
+    if (error.code === "permission-denied" ||
+        error.code === "firestore/permission-denied") {
+      message = "Firebase security rules need checking before registration can work.";
+    }
+
+    setMessage("registerMessage",message);
+
+  } finally {
+    setBusy("registerButton",false,"REGISTER");
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit",async(event) => {
+  event.preventDefault();
+  setMessage("loginMessage","");
+  setBusy("loginButton",true,"LOGIN");
+
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const credential = await signInWithEmailAndPassword(auth,email,password);
+    await loadProfile(credential.user);
+
+  } catch(error) {
+    setMessage("loginMessage","Login failed. Check your email and password.");
+  } finally {
+    setBusy("loginButton",false,"LOGIN");
+  }
+});
+
+document.getElementById("logoutButton").addEventListener("click",async() => {
+  await signOut(auth);
+  showSection("home");
+});
+
+onAuthStateChanged(auth,async(user) => {
+  if (user) {
+    try {
+      await loadProfile(user);
+    } catch(error) {
+      showSection("home");
+    }
+  } else {
+    showSection("home");
+  }
+});
+</script>
 
 </body>
 </html>
